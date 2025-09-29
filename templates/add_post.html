@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1>Добавить новый пост</h1>
+    <a href="{{ url_for('index') }}" class="btn">Назад к постам</a>
+</div>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="title">Заголовок:</label>
+        <input type="text" id="title" name="title" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="content">Содержание:</label>
+        <textarea id="content" name="content" required></textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-success">Добавить пост</button>
+    <a href="{{ url_for('index') }}" class="btn">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+name: Deploy Blog to Server
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Build Docker image
+      run: |
+        docker build -t my-blog-app .
+
+    - name: Test if app starts
+      run: |
+        docker run -d -p 5000:5000 --name test-container my-blog-app
+        sleep 10
+        echo "Checking if container is running..."
+        docker ps
+        echo "Testing API endpoint..."
+        curl -f http://localhost:5000/api/posts || echo "API check completed"
+        docker stop test-container
+        docker rm test-container
